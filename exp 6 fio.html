@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Budget Calculator</title>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<!-- Google Font -->
+<link
+href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swa
+p" rel="stylesheet">
+
+<style>
+body {
+font-family: 'Poppins', sans-serif;
+background: linear-gradient(135deg, #f6d1d1, #d1f6e0, #d1e7f6, #f6f1d1);
+background-size: 400% 400%;
+animation: gradientMove 12s ease infinite;
+margin: 0;
+display: flex;
+justify-content: center;
+align-items: center;
+min-height: 100vh;
+padding: 60px 0; /* <-- spacing at top and bottom */
+
+
+}
+@keyframes gradientMove {
+0% { background-position: 0% 50%; }
+50% { background-position: 100% 50%; }
+100% { background-position: 0% 50%; }
+}
+.container {
+background: #fff;
+padding: 40px;
+border-radius: 20px;
+box-shadow: 0px 6px 15px rgba(0,0,0,0.1);
+width: 400px;
+text-align: center;
+animation: fadeIn 1s ease-in-out;
+}
+h2 {
+color: #444;
+margin-bottom: 20px;
+font-weight: 600;
+}
+label {
+display: block;
+margin: 10px 0 5px;
+text-align: left;
+font-weight: 500;
+
+
+color: #555;
+}
+input {
+width: 100%;
+padding: 10px;
+margin-bottom: 15px;
+border: 1px solid #ddd;
+border-radius: 10px;
+font-size: 14px;
+background: #fafafa;
+transition: 0.3s;
+}
+input:focus {
+border-color: #a6c8ff;
+box-shadow: 0 0 8px rgba(166,200,255,0.6);
+outline: none;
+}
+button {
+width: 100%;
+padding: 12px;
+background: #a8d5ba;
+color: #333;
+font-size: 16px;
+font-weight: 600;
+border: none;
+
+
+border-radius: 10px;
+cursor: pointer;
+transition: transform 0.2s, background 0.3s;
+}
+button:hover {
+transform: scale(1.05);
+background: #90c9a9;
+}
+.result {
+margin-top: 20px;
+padding: 15px;
+background: #fdfdfd;
+border-radius: 12px;
+border: 1px solid #eee;
+text-align: left;
+font-size: 15px;
+line-height: 1.6;
+color: #333;
+}
+@keyframes fadeIn {
+from { opacity: 0; transform: translateY(20px); }
+to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+
+<body>
+
+<div class="container">
+<h2> Budget Calculator</h2>
+<label>Enter Total Amount:</label>
+<input type="number" id="amount" placeholder="e.g. 50000">
+
+<label>Room Rent (%):</label>
+<input type="number" id="rent" placeholder="e.g. 40">
+
+<label>Accessories (%):</label>
+<input type="number" id="accessories" placeholder="e.g. 20">
+
+<label>Emergency (%):</label>
+<input type="number" id="emergency" placeholder="e.g. 20">
+
+<label>Saving (%):</label>
+<input type="number" id="saving" placeholder="e.g. 20">
+
+<button id="calcBtn">Evaluate My Money</button>
+
+<div class="result" id="output"></div>
+</div>
+
+<script>
+$(document).ready(function () {
+$("#calcBtn").click(function () {
+let amount = parseFloat($("#amount").val());
+let rent = parseFloat($("#rent").val());
+let acc = parseFloat($("#accessories").val());
+let emer = parseFloat($("#emergency").val());
+let save = parseFloat($("#saving").val());
+let totalPercent = rent + acc + emer + save
+if (isNaN(amount) || isNaN(rent) || isNaN(acc) || isNaN(emer) || isNaN(save)) {
+alert("⚠ Please fill all fields with valid numbers!");
+return;
+}
+if (totalPercent !== 100) {
+alert("⚠ Percentages must add up to 100!");
+return;
+}
+let rentAmt = (amount * rent) / 100;
+let accAmt = (amount * acc) / 100;
+let emerAmt = (amount * emer) / 100;
+let saveAmt = (amount * save) / 100;
+$("#output").html(
+`<b>Budget Breakdown:</b><br>
+Room Rent: ₹${rentAmt.toFixed(2)}<br>
+Accessories: ₹${accAmt.toFixed(2)}<br>
+Emergency: ₹${emerAmt.toFixed(2)}<br>
+
+
+Saving: ₹${saveAmt.toFixed(2)}`
+);
+});
+});
+</script>
+</body>
+</html>
